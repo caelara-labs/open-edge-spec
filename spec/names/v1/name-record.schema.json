@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "name.oen resolver answer",
+  "type": "object",
+  "required": ["registered"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9](?!.*--)[a-z0-9-]{1,30}[a-z0-9]\\.oen$" },
+    "registered": { "type": "boolean" },
+    "available": { "type": "boolean" },
+    "state": { "enum": ["active", "withdrawn", "suspended"] },
+    "display_name": { "type": "string", "maxLength": 60 },
+    "about": { "type": "string", "maxLength": 160 },
+    "endorsement": { "const": false },
+    "wallets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["network", "address", "proven_by", "proven_at"],
+        "properties": { "network": { "type": "string" }, "address": { "type": "string" }, "proven_by": { "enum": ["personal_sign", "ed25519", "eip1271"] }, "proven_at": { "type": "string", "format": "date-time" } }
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["type", "url"],
+        "properties": { "type": { "enum": ["website", "mcp", "a2a", "openapi", "http"] }, "url": { "type": "string", "format": "uri", "pattern": "^https://" } }
+      }
+    },
+    "web": { "type": "object" },
+    "custom_domain": { "type": "object" },
+    "registered_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "reputation": { "type": ["object", "null"] },
+    "credential": { "type": ["object", "null"] },
+    "jwks_uri": { "type": "string", "format": "uri" },
+    "scope": { "type": "string" }
+  },
+  "if": { "required": ["state"], "properties": { "state": { "const": "active" } } },
+  "then": { "required": ["wallets", "endpoints", "web", "credential", "jwks_uri", "scope"] }
+}

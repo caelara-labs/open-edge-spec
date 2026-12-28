@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-edge-network.pages.dev/spec/oedtp/v0.1/schemas/oedtp-identity.schema.json",
+  "title": "OEDTP v0.1 identity document",
+  "description": "The document a publisher serves at https://<domain>/.well-known/open-edge.json: who runs the network, what it offers, and where its standard discovery documents are.",
+  "type": "object",
+  "required": ["protocol_version", "name", "domain", "operator", "discovery"],
+  "properties": {
+    "protocol_version": { "const": "0.1.0" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 2000 },
+    "domain": {
+      "type": "string",
+      "description": "The host this document is served from, without scheme or port.",
+      "pattern": "^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$"
+    },
+    "operator": {
+      "type": "object",
+      "required": ["name", "url"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "url": { "$ref": "#/$defs/https_url" },
+        "contact": { "type": "string", "pattern": "^(mailto:[^@\\s]+@[^@\\s]+|https://\\S+)$" }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": { "$ref": "https://open-edge-network.pages.dev/spec/oedtp/v0.1/schemas/oedtp-capability.schema.json" }
+    },
+    "capabilities_url": { "$ref": "#/$defs/https_url" },
+    "discovery": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "api_catalog": { "$ref": "#/$defs/https_url" },
+        "agent_card": { "$ref": "#/$defs/https_url" },
+        "openapi": { "$ref": "#/$defs/https_url" },
+        "mcp": { "$ref": "#/$defs/https_url" },
+        "llms_txt": { "$ref": "#/$defs/https_url" }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "registries": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/https_url" }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "oneOf": [
+    { "properties": { "capabilities": true }, "required": ["capabilities"] },
+    { "properties": { "capabilities_url": true }, "required": ["capabilities_url"] }
+  ],
+  "patternProperties": { "^x-": true },
+  "additionalProperties": false,
+  "$defs": {
+    "https_url": { "type": "string", "format": "uri", "pattern": "^https://" }
+  }
+}

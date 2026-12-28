@@ -1,0 +1,16 @@
+{
+  "lei": "00EXAMPLE00000000062",
+  "legal_name": "Example Holdings Ltd",
+  "qvi_issuer": "EExampleQviIssuer000000000000000000000000000",
+  "credential_said": "EExampleLegalEntityCredential000000000000000",
+  "agent_key_id": "example-agent-1",
+  "mandate_scope": {
+    "max_spend_usdc": 25,
+    "allowed_routes": ["/v1/guard/eval", "/v1/shield/*"],
+    "valid_from": "2027-01-01T00:00:00Z",
+    "valid_until": "2027-03-01T00:00:00Z",
+    "revocation_endpoint": "https://example.org/revocations"
+  },
+  "expires_at": "2027-12-31T00:00:00Z",
+  "context": "supply_chain"
+}

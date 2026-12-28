@@ -1,0 +1,17 @@
+{
+  "protocol_version": "0.1.0",
+  "name": "Example Network",
+  "domain": "example.org",
+  "operator": { "name": "Example Org", "url": "https://example.org", "contact": "mailto:ops@example.org" },
+  "capabilities": [
+    {
+      "id": "org.example.translate",
+      "version": "1.0.0",
+      "summary": "Translate short text between languages",
+      "input": { "media_type": "application/json" },
+      "output": { "media_type": "application/json" },
+      "interfaces": [{ "type": "http", "url": "https://example.org/v1/translate", "method": "POST" }]
+    }
+  ],
+  "discovery": { "openapi": "https://example.org/openapi.json", "llms_txt": "https://example.org/llms.txt" }
+}

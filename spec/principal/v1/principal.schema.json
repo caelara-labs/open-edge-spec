@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "oen-vlei-principal/1 principal object",
+  "description": "Structure only. The LEI check digits, the 90-day mandate window and the order of the dates are rules of SPEC.md that a schema cannot express.",
+  "type": "object",
+  "required": ["lei", "legal_name", "qvi_issuer", "credential_said", "agent_key_id", "mandate_scope", "expires_at"],
+  "properties": {
+    "lei": { "type": "string", "pattern": "^[0-9A-Z]{18}[0-9]{2}$" },
+    "legal_name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "qvi_issuer": { "type": "string", "pattern": "^[BDE][A-Za-z0-9_-]{43}$" },
+    "credential_said": { "type": "string", "pattern": "^E[A-Za-z0-9_-]{43}$" },
+    "agent_key_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "oor_person": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "auth_credential_said": { "type": "string", "pattern": "^E[A-Za-z0-9_-]{43}$" },
+    "context": { "type": "string" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "mandate_scope": {
+      "type": "object",
+      "required": ["max_spend_usdc", "allowed_routes", "valid_from", "valid_until", "revocation_endpoint"],
+      "properties": {
+        "max_spend_usdc": { "type": "number", "minimum": 0 },
+        "allowed_routes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": { "type": "string", "maxLength": 200, "pattern": "^(\\*|/[A-Za-z0-9/_.:*-]*)$" }
+        },
+        "valid_from": { "type": "string", "format": "date-time" },
+        "valid_until": { "type": "string", "format": "date-time" },
+        "revocation_endpoint": { "type": "string", "format": "uri", "pattern": "^https://", "maxLength": 2048 }
+      }
+    }
+  },
+  "not": { "required": ["acdc"] }
+}

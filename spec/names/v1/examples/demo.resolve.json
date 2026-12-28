@@ -1,0 +1,92 @@
+{
+  "name": "demo.oen",
+  "registered": true,
+  "available": false,
+  "state": "active",
+  "display_name": "Open Edge demo",
+  "about": "A sample name, held by Caelara Labs, that shows what a name.oen page looks like.",
+  "tier": "premium",
+  "operated_by_caelara_labs": true,
+  "endorsement": false,
+  "wallets": [],
+  "endpoints": [
+    {
+      "type": "website",
+      "url": "https://edge.caelaralabs.com/"
+    },
+    {
+      "type": "mcp",
+      "url": "https://api.caelaralabs.com/mcp"
+    }
+  ],
+  "web": {
+    "address": "https://demo.oen.caelaralabs.com",
+    "hosted": "https://oen.caelaralabs.com/demo",
+    "subdomain": {
+      "url": "https://demo.oen.caelaralabs.com",
+      "status": "live"
+    },
+    "agent_card": "https://oen.caelaralabs.com/demo/.well-known/agent-card.json",
+    "credential": "https://oen.caelaralabs.com/demo/.well-known/oen-verified.json"
+  },
+  "white_label": false,
+  "registered_at": "2026-12-27T21:35:37.683Z",
+  "updated_at": "2026-12-27T21:35:38.143Z",
+  "jwks_uri": "https://open-edge-network.pages.dev/.well-known/jwks.json",
+  "scope": "A .oen name is resolved by Open Edge Network with this call. It is not a public DNS name, and wallets that do not ask this resolver do not recognise it. Check the address shown before you pay.",
+  "reputation": {
+    "score": 88,
+    "confidence": 0.75,
+    "scale": "0 low risk to 100 high risk; 50 with no history",
+    "window_days": 7
+  },
+  "credential": {
+    "label": "OEN VERIFIED",
+    "statement": {
+      "schema": "oen-name-credential/1",
+      "name": "demo.oen",
+      "wallets": [],
+      "endpoints": [
+        {
+          "type": "website",
+          "url": "https://edge.caelaralabs.com/"
+        },
+        {
+          "type": "mcp",
+          "url": "https://api.caelaralabs.com/mcp"
+        }
+      ],
+      "custom_domain": null,
+      "operator_proof": "6fbe25f3198b03248a2f4e54e55d7a3e89a823f069df1322ed6710fb57210cf6",
+      "operated_by_caelara_labs": true,
+      "screened_by": "Caelara Shield",
+      "issued_at": "2026-12-27T21:35:38.143Z",
+      "expires_at": "2027-12-27T21:35:38.143Z",
+      "issuer": "https://open-edge-network.pages.dev",
+      "status_url": "https://api.caelaralabs.com/v1/names/resolve?name=demo.oen",
+      "meaning": "One key holds this name, each address was signed for by its own wallet, and the name and links passed a Caelara Shield screen on the date issued. It says nothing about who the holder is. Names can change: status_url has the current record."
+    },
+    "receipt": {
+      "format": "oen-receipt/1",
+      "receipt_hash": "957374883dae387f4f25f5952bfcc0441f97f852ab36ad25c301afee3c4f113c",
+      "merkle_root": "14baeac74299569c3ca13265314f61b244f292003958eef1be5fe9af85512f87",
+      "timestamp": "2026-12-27T21:35:38Z",
+      "request": "POST /v1/names/claim",
+      "status": 200,
+      "content_type": "application/json",
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6Im9lbi1lNTA3YjBmNWFlZjM4MWI5In0.eyJpc3MiOiJodHRwczovL29wZW4tZWRnZS1uZXR3b3JrLnBhZ2VzLmRldiIsInN1YiI6Ijk1NzM3NDg4M2RhZTM4N2Y0ZjI1ZjU5NTJiZmNjMDQ0MWY5N2Y4NTJhYjM2YWQyNWMzMDFhZmVlM2M0ZjExM2MiLCJraW5kIjoib2VuX25hbWUiLCJuYW1lIjoiZGVtby5vZW4iLCJyZWNlaXB0X2Zvcm1hdCI6Im9lbi1yZWNlaXB0LzEiLCJvZW5fcmVjZWlwdF9oYXNoIjoiOTU3Mzc0ODgzZGFlMzg3ZjRmMjVmNTk1MmJmY2MwNDQxZjk3Zjg1MmFiMzZhZDI1YzMwMWFmZWUzYzRmMTEzYyIsIm9lbl9tZXJrbGVfcm9vdCI6IjE0YmFlYWM3NDI5OTU2OWMzY2ExMzI2NTMxNGY2MWIyNDRmMjkyMDAzOTU4ZWVmMWJlNWZlOWFmODU1MTJmODciLCJvZW5fdGltZXN0YW1wIjoiMjAyNi0xMi0yN1QyMTozNTozOFoiLCJpYXQiOjE3OTg0MDczMzgsImV4cCI6MTgyOTk0MzMzOCwianRpIjoiMGY5MzE3YTktMGRhYy00NzMwLWJkM2ItNWRjYjRjYjkxZjQwIn0.3Iy1NWbp2Yu5iKAJFbt4xLXgW5jRlJAZjq38w5uNC2zmnkebi5sGAW9vWSBXAB_mSxopJPcdvn9nOKz81sIeBQ"
+    },
+    "verify": {
+      "offline": "receipt_hash is the SHA-256 of statement as canonical JSON (keys sorted, no spaces); token is an Ed25519 JWS over it",
+      "jwks_uri": "https://open-edge-network.pages.dev/.well-known/jwks.json",
+      "online": {
+        "method": "POST",
+        "url": "https://api.caelaralabs.com/v1/execution/verify",
+        "body": {
+          "receipt": "<receipt.token>"
+        }
+      },
+      "page": "https://caelaralabs.com/verify/"
+    }
+  }
+}

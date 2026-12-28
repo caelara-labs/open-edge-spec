@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-edge-network.pages.dev/spec/oedtp/v0.1/schemas/oedtp-capability.schema.json",
+  "title": "OEDTP v0.1 capability descriptor",
+  "description": "A machine-readable description of one capability: what it takes, what it returns, its version, and where it can be discovered. No execution or billing fields are required.",
+  "type": "object",
+  "required": ["id", "version", "summary", "input", "output", "interfaces"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Identifier unique within the identity document; reverse-domain notation is recommended.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of this capability.",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "description": { "type": "string", "maxLength": 4000 },
+    "tags": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,31}$" }
+    },
+    "input": { "$ref": "#/$defs/payload" },
+    "output": { "$ref": "#/$defs/payload" },
+    "interfaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/interface" }
+    },
+    "documentation": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "status": { "type": "string", "enum": ["live", "preview", "deprecated"] }
+  },
+  "patternProperties": { "^x-": true },
+  "additionalProperties": false,
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "required": ["media_type"],
+      "properties": {
+        "media_type": { "type": "string", "pattern": "^[a-z0-9!#$&^_.+-]+/[a-z0-9!#$&^_.+-]+(\\s*;.*)?$" },
+        "schema": { "type": ["object", "boolean"], "description": "A JSON Schema (Draft 2020-12) for the payload." },
+        "description": { "type": "string", "maxLength": 1000 }
+      },
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    },
+    "https_url": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "interface": {
+      "type": "object",
+      "required": ["type", "url"],
+      "properties": {
+        "type": { "type": "string", "enum": ["openapi", "mcp", "a2a", "http"] },
+        "url": { "$ref": "#/$defs/https_url" },
+        "operation_id": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "skill": { "type": "string", "minLength": 1 },
+        "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "openapi" } } }, "then": { "properties": { "operation_id": true }, "required": ["operation_id"] } },
+        { "if": { "properties": { "type": { "const": "mcp" } } }, "then": { "properties": { "tool": true }, "required": ["tool"] } },
+        { "if": { "properties": { "type": { "const": "a2a" } } }, "then": { "properties": { "skill": true }, "required": ["skill"] } },
+        { "if": { "properties": { "type": { "const": "http" } } }, "then": { "properties": { "method": true }, "required": ["method"] } }
+      ],
+      "patternProperties": { "^x-": true },
+      "additionalProperties": false
+    }
+  }
+}
