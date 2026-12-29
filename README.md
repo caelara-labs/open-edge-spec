@@ -1,5 +1,7 @@
 # Open Edge specifications
 
+[![OEN Verified](https://github.com/caelara-labs/open-edge-spec/actions/workflows/oen-trust-audit.yml/badge.svg)](https://caelaralabs.com/audit/)
+
 The open specifications behind Open Edge Network: how a service describes itself, how an answer is proven, how an agent states
 who it acts for, and how a name resolves. Anyone can implement them, with no account and no permission.
 
