@@ -5,6 +5,7 @@ import { createHash, createPublicKey, verify } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
+import { runSuite } from '../conformance/run-conformance.mjs'
 
 const json = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'))
 const ajv = new Ajv2020({ strict: true, strictRequired: false, strictTypes: false, allErrors: true })
@@ -34,6 +35,10 @@ test('oen-receipt/1: an independent implementation of the specification agrees w
     got.valid = got.hash_ok && got.root_ok && got.signature_ok
     assert.deepEqual(got, c.expect, c.name)
   }
+})
+
+test('oen-receipt/1: the conformance suite passes', () => {
+  assert.deepEqual(runSuite().filter((r) => !r.ok), [])
 })
 
 test('oen-vlei-principal/1: the example is valid, its LEI passes MOD 97-10, and broken objects are refused', () => {

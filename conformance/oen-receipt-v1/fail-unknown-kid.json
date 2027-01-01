@@ -1,0 +1,31 @@
+{
+  "format": "oen-receipt/1",
+  "about": "Correctly signed, by a key whose kid is not in jwks.json.",
+  "keys": "jwks.json",
+  "receipt": {
+    "request": {
+      "method": "POST",
+      "path": "/example/decision"
+    },
+    "status": 200,
+    "content_type": "application/json",
+    "body_base64": "eyJ2ZXJkaWN0IjoiYWxsb3ciLCJyZWFzb25zIjpbeyJjb2RlIjoid2l0aGluX3BvbGljeSJ9XSwiYWN0aW9uIjp7InR5cGUiOiJwdXJjaGFzZSIsImFtb3VudF91c2QiOjI1fX0=",
+    "headers": {
+      "X-OEN-Receipt-Hash": "6afb7970fdcfc0c1bb988f559c457497834fb2f213ec9f9210a43d6491d373be",
+      "X-OEN-Merkle-Root": "4c9569a12912f61cb1b8008dcf3daeed54c55000f084120bfd086420c2acf788",
+      "X-OEN-Timestamp": "2027-01-01T00:00:00Z",
+      "X-OEN-Signature": "fNFy1g2Q7ZnqrgEYG92HIqYwqBkSpKIaChKcYrzQssiulxw33tCUFDV3S9OH0QQrWWrY30dLmW2hsUwoxfbFCw",
+      "X-OEN-Key-Id": "oen-conformance-unlisted"
+    }
+  },
+  "expect": {
+    "valid": false,
+    "error": "unknown_key",
+    "hash_ok": true,
+    "root_ok": true,
+    "signature_ok": false,
+    "sha256": "6afb7970fdcfc0c1bb988f559c457497834fb2f213ec9f9210a43d6491d373be",
+    "merkle_root": "4c9569a12912f61cb1b8008dcf3daeed54c55000f084120bfd086420c2acf788",
+    "verdict": null
+  }
+}

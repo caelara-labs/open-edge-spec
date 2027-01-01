@@ -1,0 +1,30 @@
+{
+  "format": "oen-receipt/1",
+  "about": "valid-allow with one byte of the body changed: the amount 25 reads 95.",
+  "keys": "jwks.json",
+  "receipt": {
+    "request": {
+      "method": "POST",
+      "path": "/example/decision"
+    },
+    "status": 200,
+    "content_type": "application/json",
+    "body_base64": "eyJ2ZXJkaWN0IjoiYWxsb3ciLCJyZWFzb25zIjpbeyJjb2RlIjoid2l0aGluX3BvbGljeSJ9XSwiYWN0aW9uIjp7InR5cGUiOiJwdXJjaGFzZSIsImFtb3VudF91c2QiOjk1fX0=",
+    "headers": {
+      "X-OEN-Receipt-Hash": "6afb7970fdcfc0c1bb988f559c457497834fb2f213ec9f9210a43d6491d373be",
+      "X-OEN-Merkle-Root": "4c9569a12912f61cb1b8008dcf3daeed54c55000f084120bfd086420c2acf788",
+      "X-OEN-Timestamp": "2027-01-01T00:00:00Z",
+      "X-OEN-Signature": "DKpeMdBDzjDpNA0EtMw4MrX8742hM3vWqR8hRLqagq4MYkv3-LEgUR8uJgaixdPB4dukHxhZi_lPKK9ymr01BA",
+      "X-OEN-Key-Id": "oen-conformance-1"
+    }
+  },
+  "expect": {
+    "valid": false,
+    "error": "hash_mismatch",
+    "hash_ok": false,
+    "root_ok": false,
+    "signature_ok": false,
+    "sha256": "984ac7c46255263ea4ac3c858a1fcfaefb7fd60bc6329e283bc5b38de928285b",
+    "verdict": null
+  }
+}

@@ -43,6 +43,46 @@ largest power of two smaller than n (RFC 6962, section 2.1).
 A receipt is valid only when all three hold. The reference implementation is `/oen-receipt.mjs` (WebCrypto, no
 dependencies); the network home page runs it against a live answer.
 
+## Conformance
+
+The conformance suite is a fixed set of receipts with the result each must give. It is in `conformance/` beside this
+specification's public copies:
+
+```
+conformance/
+  run-conformance.mjs                  the runner: Node 18 or newer, built-in modules only, no network
+  oen-receipt-v1/
+    jwks.json                          the key set to check against (test keys)
+    valid-allow.json                   valid, verdict allow
+    valid-deny.json                    valid, verdict deny
+    fail-tampered-payload.json         one byte of the body changed
+    fail-bad-signature.json            one bit of the signature changed
+    fail-unknown-kid.json              signed by a key that is not in the key set
+    fail-expired-or-malformed.json     a required header is missing
+```
+
+```
+node conformance/run-conformance.mjs
+node conformance/run-conformance.mjs receipt.json jwks.json
+```
+
+The first command runs the suite, the second checks one receipt of your own in the same layout. Exit code: 0 as expected, 1 not,
+2 a file could not be read.
+
+Each vector holds `receipt` (`request`, `status`, `content_type`, `body_base64` with the exact body bytes, and `headers`) and
+`expect`. `expect.valid` is the result an implementation must give. The other fields show where a check stopped.
+
+- A verifier conforms when it accepts both valid vectors and refuses the four others. Anything it cannot read is refused.
+- An emitter conforms when, for the inputs of a valid vector and the test key, it produces the same five header values. Ed25519
+  signatures are deterministic, so they must match byte for byte. The test key's 32-byte seed is the SHA-256 of the text
+  `oen-receipt/1 conformance key 1`. It is public: never put it in a real key set.
+- A receipt proves the bytes of an answer, and has no verdict field of its own. The verdict is the `verdict` member of the signed
+  JSON body, so read it only after the receipt verifies. A receipt for a `deny` is as valid as one for an `allow`.
+- `oen-receipt/1` has no expiry field. `X-OEN-Timestamp` says when the receipt was made; how old is too old is the reader's choice.
+
+The requests and bodies are examples made for the suite, not answers the network served. Answers it did serve are in the
+`header-receipts.json` vectors. The files of `oen-receipt-v1` do not change; a different format gets a new folder.
+
 ## Scope
 
 Receipts are attached to successful `GET` answers for machine documents (JSON and its variants, Markdown, plain text) up to

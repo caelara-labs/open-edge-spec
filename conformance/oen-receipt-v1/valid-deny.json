@@ -1,0 +1,31 @@
+{
+  "format": "oen-receipt/1",
+  "about": "A signed answer whose verdict is deny. The receipt is valid: it proves the refusal.",
+  "keys": "jwks.json",
+  "receipt": {
+    "request": {
+      "method": "POST",
+      "path": "/example/decision"
+    },
+    "status": 200,
+    "content_type": "application/json",
+    "body_base64": "eyJ2ZXJkaWN0IjoiZGVueSIsInJlYXNvbnMiOlt7ImNvZGUiOiJvdmVyX21heF9wZXJfdHgifV0sImFjdGlvbiI6eyJ0eXBlIjoicHVyY2hhc2UiLCJhbW91bnRfdXNkIjoyNTB9fQ==",
+    "headers": {
+      "X-OEN-Receipt-Hash": "b0bccaaf034ba5927529f2601a1e1b7d7f155f61d9a7eba23603bcae89ee3315",
+      "X-OEN-Merkle-Root": "9915e230f6badc6b9a3d84e4c57cba76d233396b26c4bd2d5b867dd342b9f7d6",
+      "X-OEN-Timestamp": "2027-01-01T00:00:00Z",
+      "X-OEN-Signature": "jQalAB3HkIf8HI7VGJb0Wa11ZGhbOWlUzYAfRenEhQjxug_BWl0tpsRwRa-3nepvHnW7m5nsqtP0pgQDl0EiBg",
+      "X-OEN-Key-Id": "oen-conformance-1"
+    }
+  },
+  "expect": {
+    "valid": true,
+    "error": null,
+    "hash_ok": true,
+    "root_ok": true,
+    "signature_ok": true,
+    "sha256": "b0bccaaf034ba5927529f2601a1e1b7d7f155f61d9a7eba23603bcae89ee3315",
+    "merkle_root": "9915e230f6badc6b9a3d84e4c57cba76d233396b26c4bd2d5b867dd342b9f7d6",
+    "verdict": "deny"
+  }
+}

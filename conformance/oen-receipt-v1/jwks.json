@@ -1,0 +1,16 @@
+{
+  "note": "Public test keys for the oen-receipt/1 conformance vectors. Anyone can sign with them: never trust them outside this suite.",
+  "keys": [
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "CoP7BzlaB0T47Hc8Zr_nJodWytUv2iBa2CuPG6UlxHI",
+      "kid": "oen-conformance-1",
+      "use": "sig",
+      "alg": "EdDSA",
+      "not_before": "2027-01-01T00:00:00Z",
+      "not_after": null,
+      "revoked": false
+    }
+  ]
+}
