@@ -12,7 +12,7 @@ Caelara Labs is the company. Open Edge Network (OEN) is the non-custodial Univer
 | **OEDTP v0.1** | `/.well-known/open-edge.json`: publish, describe, register, discover and validate a network service | [SPEC](spec/oedtp/v0.1/SPEC.md) · [walkthrough](spec/oedtp/v0.1/WALKTHROUGH.md) |
 | **`oen-receipt/1`** | Execution receipts: a body hash, an RFC 6962 Merkle root and an Ed25519 signature | [SPEC](spec/receipts/v0.1/SPEC.md) · [test vectors](spec/receipts/v0.1/vectors) · [conformance suite](conformance) |
 | **`oen-vlei-principal/1`** | The legal entity an agent acts for, and its mandate | [SPEC](spec/principal/v1/SPEC.md) |
-| **`name.oen`** | Resolving a name to endpoints, addresses and a signed credential | [SPEC](spec/names/v1/SPEC.md) |
+| **`name.oen`** | Resolving a name to endpoints, addresses and a signed credential, and passing a resolution on (`oen-resolution/1`) | [SPEC](spec/names/v1/SPEC.md) · [code](https://github.com/caelara-labs/oen-verify/tree/main/packages/oen-resolve) |
 
 ## Schemas
 
