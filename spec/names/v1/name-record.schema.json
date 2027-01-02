@@ -28,6 +28,7 @@
         "properties": { "type": { "enum": ["website", "mcp", "a2a", "openapi", "http"] }, "url": { "type": "string", "format": "uri", "pattern": "^https://" } }
       }
     },
+    "emitter": { "type": "object", "required": ["domain", "network_url"] },
     "web": { "type": "object" },
     "custom_domain": { "type": "object" },
     "registered_at": { "type": "string", "format": "date-time" },

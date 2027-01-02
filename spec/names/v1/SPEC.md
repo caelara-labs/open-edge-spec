@@ -16,6 +16,19 @@ A name is a handle followed by `.oen`. A handle is 3 to 32 characters: lower-cas
 with no hyphen at either end. Input is trimmed and lower-cased, and the `.oen` suffix is optional in a request. Some handles are
 reserved, and handles that could be mistaken for a well-known name are refused.
 
+### 1.1 Handles of listed emitters
+
+A server that passes the six live receipt checks at `https://caelaralabs.com/network/` has the handle `<id>.oen`, where `<id>` is the
+twelve hex characters of its listing. It also has its host name with hyphens for dots, `api-example-com.oen` for `api.example.com`, when
+that name is valid and free. Both are free of charge and cannot be claimed by anyone else.
+
+One listing, the first outside server with a signed claim (Founding #001), also has `001.oen` and, when it is valid and free, the first label of
+its registrable domain: `example.oen` for `api.example.com`. They follow the same rules as its other handles.
+
+Their record has an `emitter` object: `domain`, `kid`, `x` (the Ed25519 public key), `jwks_uri`, `network_url`, `handles` and
+`last_passed`. The same object is in the signed statement (section 4), where `operator_proof` is the RFC 7638 thumbprint of that key in
+hex. `wallets` is empty. The record is `suspended` while the last full pass is more than 14 days old, and its credential ends then.
+
 ## 2. Resolving
 
 ```
@@ -100,7 +113,7 @@ JSON Schema: [`name-credential.schema.json`](name-credential.schema.json). A cap
    its `exp` MUST be in the future.
 
 A valid credential shows that one key held the name and that each listed address was signed for by its own wallet on the date
-issued. It says nothing about who the holder is.
+issued. For an emitter it shows that the host answered the six checks with the key in `emitter`. It says nothing about who the holder is.
 
 ## 5. Passing a resolution on
 
@@ -129,7 +142,7 @@ refuse a record with a missing, extra or malformed field.
 A valid signature shows that the holder of that key made this statement. It shows nothing more, so a reader:
 
 - MUST take the signer's public key from a source it already trusts, never from the record or the message that carried it. A
-  `.oen` record does not list its holder's signing keys. An `https` endpoint in the signer's own signed record is one place to look.
+  `.oen` record does not list its holder's signing keys, except the `emitter` key of section 1.1. An `https` endpoint in the signer's own signed record is one place to look.
 - MUST resolve `signer_principal` itself before it relies on that name.
 - SHOULD resolve `subject_principal` again when the result matters. The record is the signer's word, and the name may have changed since.
 - MUST NOT read `depth` as proof of the hops before it. Each hop has its own record.
